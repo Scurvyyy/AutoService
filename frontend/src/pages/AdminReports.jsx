@@ -3,9 +3,7 @@ import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import "../styles/adminReports.css";
 import { useNavigate } from "react-router-dom";
-import {
-    BarChart, Bar, XAxis, YAxis,
-    Tooltip, ResponsiveContainer, CartesianGrid
+import {BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from "recharts";
 
 function AdminReports() {
@@ -18,15 +16,30 @@ function AdminReports() {
     
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/bookings")
-            .then(res => res.json())
-            .then(data => setBookings(data));
+        fetch("http://localhost:8080/api/bookings", {
+                credentials: "include"
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Bookings HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    setBookings(Array.isArray(data) ? data : []);
+                })
+                .catch(error => {
+                    console.error("Failed to fetch bookings:", error);
+                    setBookings([]);
+                });
 
         fetch("http://localhost:8080/api/parts")
             .then(res => res.json())
             .then(data => setParts(data));
 
-        fetch("http://localhost:8080/api/part-sales")
+        fetch("http://localhost:8080/api/part-sales", {
+            credentials: "include"
+        })
         .then(res => {
             if (!res.ok) { 
                 throw new Error("Failed to fetch sales"); 

@@ -105,3 +105,157 @@
     font-size: 16px;
     color: #64748b;
 }
+
+.auth-card input[inputmode="numeric"] {
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+.auth-card input[inputmode="numeric"]:focus {
+    outline: none;
+    border-color: #dc2626;
+}
+
+.auth-card .resend-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: white;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-card .resend-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+
+/* Email verification */
+
+.register-verify-card {
+    max-width: 480px;
+    padding: 36px;
+    text-align: center;
+}
+
+.register-verify-card h1 {
+    font-size: 27px;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.verify-description {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.verify-description strong {
+    color: #dc2626;
+}
+
+.register-verify-card .verify-code {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.register-verify-card .code-input {
+    width: 48px;
+    min-width: 0;
+    height: 56px;
+    padding: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: white;
+    color: #111827;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    box-shadow: none;
+    flex: 1;
+    max-width: 48px;
+}
+
+.register-verify-card .code-input:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+.register-verify-card .auth-btn {
+    width: 100%;
+    background: #dc2626;
+    margin-top: 5px;
+}
+
+.register-verify-card .auth-btn:hover {
+    background: #b91c1c;
+}
+
+.register-verify-card .auth-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.register-verify-card .verify-message {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.register-verify-card .verify-timer {
+    margin-top: 12px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.register-verify-card .resend-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 11px;
+    background: white;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.register-verify-card .resend-btn:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.register-verify-card .resend-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .register-verify-card {
+        padding: 24px 18px;
+    }
+
+    .register-verify-card .verify-code {
+        gap: 6px;
+    }
+
+    .register-verify-card .code-input {
+        height: 48px;
+        font-size: 20px;
+    }
+}

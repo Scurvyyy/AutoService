@@ -8,6 +8,10 @@ import com.example.auto_service.dto.VerifyRequest;
 import com.example.auto_service.entity.Customer;
 import com.example.auto_service.repository.CustomerRepository;
 import com.example.auto_service.service.EmailService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -103,7 +107,17 @@ public class CustomerController {
 
             return ResponseEntity.ok(savedCustomer);
         }
-    
+
+        @PostMapping("/logout")
+        public ResponseEntity<?> logout(
+                HttpServletRequest request,
+                HttpServletResponse response
+        ) { new SecurityContextLogoutHandler().logout(request, response, SecurityContextHolder.getContext().getAuthentication()
+        );
+
+        return ResponseEntity.ok().body("Logged out successfully");
+        }
+        
     @PostMapping("/verify")
         public ResponseEntity<String> verify(
                 @RequestBody VerifyRequest request

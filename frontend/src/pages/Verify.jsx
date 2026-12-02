@@ -19,27 +19,22 @@ function Verify() {
     const [timeLeft, setTimeLeft] = useState(60); 
     const inputRefs = useRef([]);
 
+    
     const handleChange = (index, value) => {
         setIsError(false);
 
-        if (!/^\d?$/.test(value))
-            return;
+        if (!/^\d?$/.test(value)) return;
 
         const newCode = [...code];
         newCode[index] = value;
+
         setCode(newCode);
 
-        if ( value && index < 5 ) {
-
-                inputRefs.current[index + 1]?.focus();
-        }
-        const updatedCode = [...newCode];
-        if (updatedCode.join("").length === 6 ){
-            setTimeout(() => {
-                handleVerify();
-            }, 150);
+        if (value && index < 5) {
+            inputRefs.current[index + 1]?.focus();
         }
     };
+
 
     const handleKeyDown = (index, e) => {
 
@@ -69,53 +64,67 @@ function Verify() {
     };
 
     const handleVerify = async () => {
+        const verificationCode = code.join("");
+
+        if (!email) {
+            setIsError(true);
+            setMessage("Имэйл хаяг олдсонгүй. Дахин бүртгүүлнэ үү.");
+            return;
+        }
+
+        if (!/^\d{6}$/.test(verificationCode)) {
+            setIsError(true);
+            setMessage("6 оронтой код бүрэн оруулна уу.");
+            return;
+        }
+
+        if (loading || isSuccess) return;
 
         setLoading(true);
+        setIsError(false);
 
-        const response = await fetch(
-            "http://localhost:8080/api/customers/verify",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    email,
-                    code: code.join("")
-                })
+        try {
+            const response = await fetch("http://localhost:8080/api/customers/verify",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        code: verificationCode
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                setIsError(true);
+                setMessage(response.status === 400 ? "Баталгаажуулах код буруу байна." : "Серверийн алдаа гарлаа."
+                );
+                return;
             }
-        );
-
-        setLoading(false);
-
-        if (response.ok) {
 
             setIsSuccess(true);
-
-            setMessage(
-                "Имэйл амжилттай баталгаажлаа."
-            );
+            setMessage("Имэйл амжилттай баталгаажлаа.");
 
             setTimeout(() => {
                 navigate("/login");
-            }, 2000);
+            }, 1500);
 
-        } else {
-
-            setIsError(true)
-
-            setMessage(
-                "Баталгаажуулах код буруу байна."
-            );
-        }
+        } catch (error) {
+            console.error("Verification error:", error);
+            setIsError(true);
+            setMessage("Сервертэй холбогдоход алдаа гарлаа.");
+        } finally {
+            setLoading(false);
+        }s
     };
-            useEffect(() => {
 
+            useEffect(() => {
                 if(timeLeft <= 0)
                     return;
 
                 const timer = setInterval(() => {
-
                     setTimeLeft(
                         prev => prev - 1
                     );
@@ -132,29 +141,43 @@ function Verify() {
                 inputRefs.current[0]?.focus();
             },[]);
 
-            const handleResend = async () => {
+        
+    const handleResend = async () => {
+        if (!email || timeLeft > 0 || loading) return;
 
-        const response = await fetch(
-            "http://localhost:8080/api/customers/resend-code",
-            {
-                method: "POST",
-                headers:{
-                    "Content-Type":"application/json"
-                },
-                body: JSON.stringify({
-                    email
-                })
-            }
-        );
+        setLoading(true);
+        setIsError(false);
 
-        if(response.ok){
-            setTimeLeft(60);
-            setMessage(
-                "Шинэ код илгээгдлээ."
+        try {
+            const response = await fetch("http://localhost:8080/api/customers/resend-code",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email })
+                }
             );
 
+            if (!response.ok) {
+                throw new Error("Resend failed");
+            }
+
+            setCode(["", "", "", "", "", ""]);
+            setTimeLeft(60);
+            setMessage("Шинэ код имэйл хаяг руу илгээгдлээ.");
+
+            inputRefs.current[0]?.focus();
+
+        } catch (error) {
+            console.error(error);
+            setIsError(true);
+            setMessage("Код дахин илгээхэд алдаа гарлаа.");
+        } finally {
+            setLoading(false);
         }
     };
+
 
     return (
 
@@ -177,12 +200,8 @@ function Verify() {
 
                 <div className="verify-code">
                     {code.map((digit, index) => (
-                        <input
-                            key={index}
-                            id={`code-${index}`}
-                            ref={(el)=>inputRefs.current[index]=el}
-                            className={isError ? "code-input error" : isSuccess  
-                                                ? "code-input success" : "code-input"}
+                        <input key={index} id={`code-${index}`} ref={(el)=>inputRefs.current[index]=el}
+                            className={isError ? "code-input error" : isSuccess ? "code-input success" : "code-input"}
                             type="text"
                             maxLength="1"
                             value={digit}
@@ -195,34 +214,19 @@ function Verify() {
                     ))}
                 </div>
 
-                <button
-                    className="verify-button"
-                    onClick={handleVerify}
-                    disabled={loading}
+                <button className="verify-button" onClick={handleVerify} disabled={loading || isSuccess || code.join("").length !== 6}
                 >
-                    {
-                        loading ? "Баталгаажуулж байна..." : "Баталгаажуулах"
-                    }
-
-            
-                    
+                    {loading ? "Баталгаажуулж байна..." : "Баталгаажуулах"}
                 </button>
 
                 <p className="verify-message">
                     {message}
                 </p>
 
-                <p className="timer">
-
-                {timeLeft > 0 ? `Дахин илгээх боломжтой: ${timeLeft} сек`
-                    : "Код ирээгүй юу?"}
+                <p className="timer"> {timeLeft > 0 ? `Дахин илгээх боломжтой: ${timeLeft} сек` : "Код ирээгүй юу?"}
                  </p>
 
-                <button
-                    className="resend-btn"
-                    disabled={timeLeft > 0}
-                    onClick={handleResend}
-                >
+                <button className="resend-btn" disabled={timeLeft > 0} onClick={handleResend}>
                     Дахин код илгээх
                 </button>
 

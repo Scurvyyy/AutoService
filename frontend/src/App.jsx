@@ -18,7 +18,7 @@ import ProtectedRoute from "./components/ProtectRoute";
 import AdminLogin from "./pages/AdminLogin";
 import AdminRoute from "./components/AdminRoute";
 import AdminReports from "./pages/AdminReports";
-
+import AdminCustomers from "./pages/AdminCustomers";
 
 function App() {
   return (
@@ -52,10 +52,13 @@ function App() {
         <Route path="/admin/mechanic" element={<AdminRoute><AdminMechanics/></AdminRoute>} /> 
         
         <Route path="/admin/reports" element={<AdminRoute><AdminReports/></AdminRoute>} />
+        
+        <Route path="/admin/customers" element={<AdminRoute><AdminCustomers/></AdminRoute>}/>
 
         <Route path="/verify" element={<ProtectedRoute><Verify/></ProtectedRoute>} /> 
 
         <Route path="*" element={<NotFound />} /> 
+        
 
 
 

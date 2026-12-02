@@ -2,6 +2,7 @@ package com.example.auto_service.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bookings")
@@ -17,6 +18,8 @@ public class Booking {
     private LocalDate bookingDate;
     private String status;
     private String mechanic;
+    private LocalDateTime startedAt;
+    private LocalDateTime completedAt;
 
     public Booking() {
     }
@@ -28,6 +31,7 @@ public class Booking {
         this.bookingDate = bookingDate;
         this.status = status;
         this.mechanic = mechanic;
+        
     }
 
     public Long getId() {
@@ -57,6 +61,24 @@ public class Booking {
     public String getMechanic(){
         return mechanic;
     }
+
+
+    public LocalDateTime getStartedAt() {
+        return startedAt;
+    }
+
+    public LocalDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(LocalDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
+
+    public void setStartedAt(LocalDateTime startedAt) {
+        this.startedAt = startedAt;
+    }
+
 
     public void setId(Long id) {
         this.id = id;

@@ -1,0 +1,328 @@
+
+/* MAIN PAGE */
+
+.mechanics-page {
+    max-width: 1250px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+    color: #171717;
+}
+
+.mechanics-page * {
+    box-sizing: border-box;
+}
+
+.mechanics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.mechanics-header h1 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.mechanics-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #737373;
+}
+
+.mechanics-dashboard-btn {
+    padding: 12px 18px;
+    background: #f3f4f6;
+    color: #262626;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mechanics-dashboard-btn:hover {
+    background: #e5e7eb;
+}
+
+/* PANELS */
+
+.mechanics-panel,
+.mechanics-ranking {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    margin-bottom: 26px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.mechanics-panel-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.mechanics-panel-header h2,
+.mechanics-ranking-header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.mechanics-panel-header p,
+.mechanics-ranking-header p {
+    margin: 0;
+    color: #737373;
+    font-size: 13px;
+}
+
+/* ADD MECHANIC FORM */
+
+.mechanics-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 26px;
+}
+
+.mechanics-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mechanics-field label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #404040;
+}
+
+.mechanics-page input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    background: #fafafa;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.mechanics-page input:focus {
+    background: #fff;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+.mechanics-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 26px 26px;
+}
+
+/* BUTTONS */
+
+.mechanics-page button {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mechanics-save-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.mechanics-save-btn:hover {
+    background: #b91c1c;
+}
+
+.mechanics-edit-btn {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.mechanics-edit-btn:hover {
+    background: #dbeafe;
+}
+
+.mechanics-delete-btn {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.mechanics-delete-btn:hover {
+    background: #fee2e2;
+}
+
+.mechanics-neutral-btn {
+    background: #f3f4f6;
+    color: #404040;
+}
+
+/* MECHANICS LIST */
+
+.mechanics-table-wrapper {
+    overflow-x: auto;
+}
+
+.mechanics-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.mechanics-table th {
+    padding: 16px 20px;
+    background: #fafafa;
+    color: #737373;
+    font-size: 13px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.mechanics-table td {
+    padding: 17px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+
+.mechanics-table tbody tr:hover {
+    background: #fffafa;
+}
+
+.mechanics-table input {
+    min-width: 110px;
+}
+
+.mechanics-major {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #f3f4f6;
+    color: #525252;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mechanics-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.mechanics-empty {
+    text-align: center;
+    padding: 36px !important;
+    color: #737373;
+}
+
+/* RANKING */
+
+.mechanics-ranking {
+    padding: 26px;
+}
+
+.mechanics-ranking-header {
+    margin-bottom: 24px;
+}
+
+.mechanic-rank-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mechanic-rank-row:last-child {
+    border-bottom: none;
+}
+
+.mechanic-rank-number {
+    width: 35px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #dc2626;
+}
+
+.mechanic-rank-details {
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mechanic-rank-details strong {
+    font-size: 14px;
+}
+
+.mechanic-rank-details span,
+.mechanic-rank-stats span {
+    font-size: 12px;
+    color: #737373;
+}
+
+.mechanic-rank-progress {
+    flex: 1;
+    height: 9px;
+    background: #f3f4f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.mechanic-rank-progress div {
+    height: 100%;
+    background: #dc2626;
+    border-radius: 20px;
+}
+
+.mechanic-rank-stats {
+    width: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .mechanics-page {
+        margin-top: 24px;
+        padding: 0 15px;
+    }
+
+    .mechanics-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mechanics-header h1 {
+        font-size: 25px;
+    }
+
+    .mechanics-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mechanic-rank-row {
+        flex-wrap: wrap;
+    }
+
+    .mechanic-rank-details {
+        flex: 1;
+    }
+
+    .mechanic-rank-progress {
+        flex-basis: 100%;
+        order: 3;
+    }
+}

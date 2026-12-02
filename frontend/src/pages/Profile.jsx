@@ -6,68 +6,69 @@ function Profile() {
     const [bookings, setBookings] = useState([]);
     const navigate = useNavigate();
 
-    const handleLogout = ()=> {
-        localStorage.removeItem("customer");
-        navigate("/")
-    }
+    const handleLogout = async () => {
+        try {
+            const response = await fetch("http://localhost:8080/api/customers/logout",
+                {
+                    method: "POST",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) { throw new Error(`Logout failed: ${response.status}`); }
+
+            localStorage.removeItem("customer");
+            navigate("/login", { replace: true });
+
+        } catch (error) {
+            console.error("Logout error:", error);
+            alert("Системээс гарахад алдаа гарлаа.");
+        }
+    };
 
     const customer = JSON.parse(
         localStorage.getItem("customer") || "null"
     ) || {};
 
-    useEffect(() => {
-        if (!customer.phone) return;
-
-        fetch(
-            `http://localhost:8080/api/bookings/phone/${encodeURIComponent(customer.phone)}`
-        )
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Failed to fetch bookings");
+    useEffect(() => {fetch("http://localhost:8080/api/bookings/my", {credentials: "include"})
+            .then(response => { if (!response.ok) { throw new Error(`HTTP ${response.status}`);
                 }
                 return response.json();
             })
-            .then(data => setBookings(Array.isArray(data) ? data : []))
+            .then(data => {
+                setBookings(Array.isArray(data) ? data : []);
+            })
             .catch(error => console.error(error));
+    }, []);
 
-    }, [customer.phone]);
 
+    const handleCancel = async (id) => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/bookings/${id}/cancel`,
+                {
+                    method: "POST",
+                    credentials: "include"
+                }
+            );
 
-const handleCancel = async (id) => {
-
-    try {
-
-        const response = await fetch(
-            `http://localhost:8080/api/bookings/${id}/cancel`,
-            {
-                method: "POST"
+            if (!response.ok) {
+                throw new Error(`Cancel failed: ${response.status}`);
             }
-        );
 
-        console.log("Status:", response.status);
-        console.log("OK:", response.ok);
+            const updatedBooking = await response.json();
 
-        const text = await response.text();
+            setBookings(prev =>
+                prev.map(booking =>
+                    booking.id === id ? updatedBooking : booking
+                )
+            );
 
-        console.log("Response:", text);
-
-        setBookings((prev) =>
-            prev.map((booking) =>
-                booking.id === id
-                    ? {
-                        ...booking,
-                        status: "Cancelled"
-                    }
-                    : booking
-            )
-        );
-
-    } catch (error) {
-
-        console.error(error);
-
-    }
-};
+        } catch (error) {
+            console.error(error);
+            alert("Захиалга цуцлахад алдаа гарлаа.");
+        }
+    };
 
     return (
         <div >   
@@ -183,11 +184,15 @@ const handleCancel = async (id) => {
 
                         )}
 
-                        <p
-                            className={(booking.status || "").toLowerCase().replace(/\s+/g, "-")}
-                        >
-                            Төлөв:
-                            {booking.status}
+                       <p className={`booking-status ${(booking.status || "").toLowerCase().replace(/\s+/g, "-")}`}>
+                            Төлөв: {
+                                booking.status === "Cancelled" ? "Цуцлагдсан"
+                                    : booking.status === "Pending" ? "Хүлээгдэж байна"
+                                    : booking.status === "Assigned" ? "Засварчин хуваарилагдсан"
+                                    : booking.status === "In Progress" ? "Засвар хийгдэж байна"
+                                    : booking.status === "Completed"? "Дууссан"
+                                    : booking.status
+                            }
                         </p>
 
 

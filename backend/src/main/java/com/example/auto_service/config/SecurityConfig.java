@@ -50,54 +50,46 @@ public class SecurityConfig {
             )
             
             .authorizeHttpRequests(auth -> auth
-
                 // Public admin login
-                .requestMatchers(HttpMethod.POST, "/api/admin/login")
-                    .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/admin/login").permitAll()
 
                 // Admin endpoints
-                .requestMatchers("/api/admin/**")
-                    .hasRole("ADMIN")
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
                 // Only admins can view all customers
-                .requestMatchers(HttpMethod.GET, "/api/customers")
-                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/customers").hasRole("ADMIN")
 
                 // Only admins can modify inventory
-                .requestMatchers(
-                    HttpMethod.POST,
-                    "/api/parts/**"
-                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST,"/api/parts/**").hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.PUT,
-                    "/api/parts/**"
-                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT,"/api/parts/**").hasRole("ADMIN")
 
-                .requestMatchers(
-                    HttpMethod.DELETE,
-                    "/api/parts/**"
-                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE,"/api/parts/**").hasRole("ADMIN")
 
                 // Only admins can manage sales
-                .requestMatchers("/api/part-sales/**")
-                    .hasRole("ADMIN")
+                .requestMatchers("/api/part-sales/**").hasRole("ADMIN")
 
                 // Only admins can assign or complete repairs
-                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/assign")
-                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/assign").hasRole("ADMIN")
 
-                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/start")
-                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/bookings/*/start").hasRole("ADMIN")
 
-                .requestMatchers(HttpMethod.POST, "/api/bookings/*/complete")
-                    .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/bookings/*/complete").hasRole("ADMIN")
 
-                .requestMatchers(HttpMethod.GET, "/api/customers/me")
-                    .hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/api/customers/me").hasRole("CUSTOMER")
 
-                .requestMatchers(HttpMethod.POST, "/api/customers/login")
-                    .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/customers/login").permitAll()
+
+                .requestMatchers(HttpMethod.GET, "/api/bookings/my").hasRole("CUSTOMER")
+
+                .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
+
+                .requestMatchers(HttpMethod.GET, "/api/bookings/{id}").hasRole("ADMIN")
+
+                .requestMatchers(HttpMethod.POST,"/api/bookings/*/cancel").authenticated()
+                
+                // CUSTOMER can cancel their own bookings, but not others
+                .requestMatchers(HttpMethod.POST, "/api/bookings").hasRole("CUSTOMER")
 
                 // Temporary until customer authentication is secured
                 .anyRequest().permitAll()

@@ -13,55 +13,70 @@ function Admin() {
     const [pendingCount, setPendingCount] = useState(0);
     const [assignedCount, setAssignedCount] = useState(0);
     const [completedCount, setCompletedCount] = useState(0);
+    const [customerCount, setCustomerCount] = useState(0);
 
     
 
     useEffect(() => {
 
-    fetch("http://localhost:8080/api/bookings")
-        .then((response) => response.json())
-        .then((data) => {
+            fetch("http://localhost:8080/api/bookings", {
+            credentials: "include"
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                setBookingCount(data.length);
 
-            setBookingCount(data.length);
+                setPendingCount(
+                    data.filter(booking => booking.status === "Pending").length
+                );
 
-            setPendingCount(
-                data.filter(
-                    booking =>
-                        booking.status === "Pending"
-                ).length
-            );
+                setAssignedCount(
+                    data.filter(booking => booking.status === "Assigned").length
+                );
 
-            setAssignedCount(
-                data.filter(
-                    booking =>
-                        booking.status === "Assigned"
-                ).length
-            );
-
-            
-
-            setCompletedCount(
-                data.filter(
-                    booking =>
-                        booking.status === "Completed"
-                ).length
-            );
-        });
+                setCompletedCount(
+                    data.filter(booking => booking.status === "Completed").length
+                );
+            })
+            .catch(error => {
+                console.error("Bookings error:", error);
+            });
 
         fetch("http://localhost:8080/api/parts")
-            .then((response) => response.json())
-            .then((data) =>
-                setPartCount(data.length)
-            );
+                .then((response) => response.json())
+                .then((data) =>
+                    setPartCount(data.length)
+                );
 
         fetch("http://localhost:8080/api/mechanics")
-            .then((response) => response.json())
-            .then((data) =>
-                setMechanicCount(data.length)
-            );
+                .then((response) => response.json())
+                .then((data) =>
+                    setMechanicCount(data.length)
+                );
+
+        fetch("http://localhost:8080/api/customers", {
+                credentials: "include"
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Customers HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    setCustomerCount(Array.isArray(data) ? data.length : 0);
+                })
+                .catch(error => {
+                    console.error("Failed to load customers:", error);
+                });
 
     }, []);
-    
+        
         const handleLogout = async () => {
         try {
             const response = await fetch(
@@ -90,13 +105,10 @@ function Admin() {
 
             <Navbar />
             <div className="dashboard-container">
-
                 <h1>
                     Admin Dashboard
                 </h1>
-
                 <div className="admin-grid">
-
                     <div className="admin-card" onClick={() => navigate("/admin/adminBookings")}>
                         <h2> Bookings</h2>
                         <h1>{bookingCount}</h1>
@@ -113,11 +125,10 @@ function Admin() {
                         </p>
                     </div>
 
-                    <div className="admin-card" onClick={() => navigate("/admin/customer")}>
+                    <div className="admin-card" onClick={() => navigate("/admin/customers")}>
                         <h2>Customers</h2>
-                        <p>
-                            Харилцагчид
-                        </p>
+                        <h1>{customerCount}</h1>
+                        <p>Харилцагчид удирдах</p>
                     </div>
 
                     <div className="admin-card" onClick={() => navigate("/admin/mechanic")}>
@@ -126,10 +137,7 @@ function Admin() {
                         
                     </div>
 
-                    <div
-                        className="admin-card"
-                        onClick={() => navigate("/admin/reports")}
-                    >
+                    <div className="admin-card" onClick={() => navigate("/admin/reports")}>
                         <h2>Reports & Analytics</h2>
                         <p>Тайлан, статистик харах</p>
                     </div>

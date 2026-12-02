@@ -46,19 +46,28 @@
 }
 
 
-.pending {
-    color: #f59e0b;
+.booking-status {
     font-weight: 600;
 }
 
-.completed {
-    color: #10b981;
-    font-weight: 600;
+.booking-status.cancelled {
+    color: #dc2626;
 }
 
-.cancelled {
-    color: #ef4444;
-    font-weight: 600;
+.booking-status.pending {
+    color: #f18305;
+}
+
+.booking-status.assigned {
+    color: #1a5cec;
+}
+
+.booking-status.in-progress {
+    color: #93e8ee;
+}
+
+.booking-status.completed {
+    color: #16a34a;
 }
 
 .bookings-container {

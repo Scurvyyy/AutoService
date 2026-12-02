@@ -25,9 +25,7 @@ function AdminBookings() {
 
             setBookings(prev =>
                 prev.map(booking =>
-                    booking.id === id
-                        ? { ...booking, status: "Completed" }
-                        : booking
+                    booking.id === id ? { ...booking, status: "Completed" } : booking
                 )
             );
         } catch (error) {
@@ -65,9 +63,24 @@ function AdminBookings() {
 
     useEffect(() => {
 
-        fetch("http://localhost:8080/api/bookings")
-            .then((response) => response.json())
-            .then((data) => setBookings(data));
+        
+        fetch("http://localhost:8080/api/bookings", {
+            credentials: "include"
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Bookings API failed: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                setBookings(Array.isArray(data) ? data : []);
+            })
+            .catch(error => {
+                console.error(error);
+                setBookings([]);
+            });
+
 
         fetch("http://localhost:8080/api/mechanics")
             .then((response) => response.json())
@@ -77,22 +90,26 @@ function AdminBookings() {
 
 
 
+    
     const handleStart = async (id) => {
         try {
             const response = await fetch(
                 `http://localhost:8080/api/bookings/${id}/start`,
-                { method: "PUT", credentials: "include" }
+                {
+                    method: "PUT",
+                    credentials: "include"
+                }
             );
 
             if (!response.ok) {
                 throw new Error("Failed to start repair");
             }
 
+            const updated = await response.json();
+
             setBookings(prev =>
                 prev.map(booking =>
-                    booking.id === id
-                        ? { ...booking, status: "In Progress" }
-                        : booking
+                    booking.id === id ? updated : booking
                 )
             );
         } catch (error) {
@@ -100,6 +117,7 @@ function AdminBookings() {
             alert("Засвар эхлүүлэхэд алдаа гарлаа");
         }
     };
+
 
 
     return (
@@ -178,8 +196,8 @@ function AdminBookings() {
                                 <select
                                     value={booking.mechanic || ""}
                                     disabled={
-                                        booking.status === "Completed" ||
-                                        booking.status === "Cancelled"
+                                        booking.status === "Дууссан" ||
+                                        booking.status === "Цуцлагдсан"
                                     }
                                     onChange={(e) =>
                                         handleAssign(booking.id, e.target.value)
@@ -202,8 +220,8 @@ function AdminBookings() {
                             
                             <td>
                                 <span className={(booking.status || "").toLowerCase().replace(/\s+/g, "-")}>
+                                    {booking.status === "Cancelled" ? "Цуцлагдсан" : booking.status}
                                 </span>
-                                
                             </td>
                             
                            

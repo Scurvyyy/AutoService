@@ -4,9 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 function Booking() {
 
-    const customer =
-    JSON.parse(
-        localStorage.getItem("customer")
+    const customer = JSON.parse(localStorage.getItem("customer")
     );
     
     if (!customer) {
@@ -27,11 +25,8 @@ function Booking() {
 
     const handleBooking = async () => {
 
-
         if (!isBookingValid) {
-
             alert("Бүх мэдээллийг бөглөнө үү");
-
             return;
         }
 
@@ -39,6 +34,7 @@ function Booking() {
             "http://localhost:8080/api/bookings",
             {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -55,59 +51,32 @@ function Booking() {
 
 
         const data = await response.json();
-
         console.log(data);
-
         alert("Цаг амжилттай захиалагдлаа");
 
     
-        navigate("/profile", {
-            state: {
-                success: true
-            }
-            });
+        navigate("/profile", {state: {success: true}});
         };
-
-        
 
     return (
 
-
             <div className="booking-container">
-
                 <div className="booking-card">
-
                     <h1>Цаг захиалах</h1>
-
                     <div className="form-group">
                         <label>Нэр</label>
-                        <input
-                            type="text"
-                            value={customerName}
-                            onChange={(e) => setCustomerName(e.target.value)
-                            }
-                        />
-                                
+                        <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)}/>
                     </div>
 
                     <div className="form-group">
                         <label>Утас</label>
-                            <input
-                                type="text"
-                                placeholder="Утас"
-                                value={customerPhone}
-                                onChange={(e) =>
-                                    setCustomerPhone(e.target.value)
-                                }
+                            <input type="text" placeholder="Утас" value={customerPhone} onChange={(e) =>setCustomerPhone(e.target.value)}
                             />
                     </div>
 
                     <div className="form-group">
                         <label>Үйлчилгээ</label>
-                        <select
-                            value={serviceName}
-                            onChange={(e) =>
-                                setServiceName(e.target.value)
+                        <select value={serviceName} onChange={(e) => setServiceName(e.target.value)
                             }
                             >
                             <option value="">
@@ -134,26 +103,18 @@ function Booking() {
 
                         <div className="form-group">
                             <label>Огноо</label>
-                            <input
-                            type="date"
-                            value={bookingDate}
-                            onChange={(e) =>
-                                setBookingDate(e.target.value)
-                            }
+                            <input type="date" value={bookingDate}
+                            onChange={(e) => setBookingDate(e.target.value)}
                             />
                         </div>
                         
-
-                        <button className="booking-btn"
-                        onClick={handleBooking}
-                        >
+                        <button className="booking-btn" onClick={handleBooking}>
                             Цаг захиалах
                         </button>
 
                         <button className="get-back" onClick={() => navigate("/")}>
                             Буцах
                         </button>
-
                 </div>
 
             </div>

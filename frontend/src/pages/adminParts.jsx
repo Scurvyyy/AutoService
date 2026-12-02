@@ -1,6 +1,7 @@
-﻿import { useState } from "react";
-import { useEffect } from "react";
+﻿
 import { useNavigate } from "react-router-dom";
+import "../styles/adminParts.css";
+import { useState, useEffect, useMemo } from "react";
 
 function AdminParts() {
 
@@ -13,7 +14,19 @@ function AdminParts() {
     const [image, setImage] = useState(null);
     const [editingId, setEditingId] = useState(null);
     const [existingImage, setExistingImage] = useState("");
+    const [search, setSearch] = useState("");
+    const [activeView, setActiveView] = useState("form");
     const navigate = useNavigate();
+    
+    const previewUrl = useMemo(() => {
+    return image ? URL.createObjectURL(image) : "";
+    }, [image]);
+
+    useEffect(() => {
+        return () => {
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+        };
+    }, [previewUrl]);
 
     useEffect(() => {
 
@@ -100,6 +113,7 @@ function AdminParts() {
             setImage(null);
             setEditingId(null);
             setExistingImage("");
+            setActiveView("list");
 
         } catch (error) {
             console.error(error);
@@ -107,12 +121,10 @@ function AdminParts() {
         }
     };
 
-    // DELETE ITEM ,PART
         const handleDelete = async (id) => {
         if (!window.confirm("Энэ сэлбэгийг устгах уу?")) return;
 
-        const response = await fetch(
-            `http://localhost:8080/api/parts/${id}`,
+        const response = await fetch(`http://localhost:8080/api/parts/${id}`,
             { method: "DELETE",credentials: "include" }
         );
 
@@ -134,6 +146,7 @@ function AdminParts() {
         setDescription(part.description ?? "");
         setExistingImage(part.image ?? "");
         setImage(null);
+        setActiveView("form");
     };
 
         const handleSale = async (part) => {
@@ -181,133 +194,286 @@ function AdminParts() {
         }
     };
 
-    return (
 
-        <div className="part-container">
+    const filteredParts = parts.filter((part) => {
+    const keyword = search.toLowerCase().trim();
 
+        return (
+            (part.name || "").toLowerCase().includes(keyword) ||
+            (part.category || "").toLowerCase().includes(keyword) ||
+            String(part.id).includes(keyword)
+        );
+    });
+
+    
+return (
+    <div className="part-container">
+
+        <div className="part-page-header">
             <h1>
-                Сэлбэг нэмэх
+                {activeView === "form"
+                    ? editingId
+                        ? "Сэлбэг засварлах"
+                        : "Сэлбэг нэмэх"
+                    : "Сэлбэгийн жагсаалт"}
             </h1>
 
-            <input
-                type="text"
-                placeholder="Нэр"
-                value={name}
-                required
-                onChange={(e) => setName(e.target.value)}
-            />
+            <div className="part-page-actions">
+                <button
+                    className={activeView === "form"
+                        ? "part-list-jump"
+                        : "part-dashboard-btn"}
+                    onClick={() => setActiveView("form")}
+                >
+                    Сэлбэг нэмэх
+                </button>
 
-            <br /><br />
+                <button
+                    className={activeView === "list"
+                        ? "part-list-jump"
+                        : "part-dashboard-btn"}
+                    onClick={() => setActiveView("list")}
+                >
+                    Сэлбэгийн жагсаалт
+                </button>
 
-            <input
-                type="number"
-                placeholder="Үнэ"
-                value={price}
-                min="0.01"
-                step="0.01"
-                required
-                onChange={(e) => setPrice(e.target.value)}
-            />
-
-            <br /><br />
-
-           <input
-                type="number"
-                placeholder="Үлдэгдэл"
-                value={stock}
-                min="0"
-                step="1"
-                required
-                onChange={(e) => setStock(e.target.value)}
-            />
-
-            <br /><br />
-
-            <select
-                value={category}
-                onChange={(e) =>
-                    setCategory(e.target.value)
-                }
-            >
-                <option value="">
-                    Ангилал сонгох
-                </option>
-
-                <option value="Engine">
-                    Engine
-                </option>
-
-                <option value="Oil">
-                    Oil
-                </option>
-
-                <option value="Brake">
-                    Brake
-                </option>
-
-                <option value="Electrical">
-                    Electrical
-                </option>
-
-            </select>
-
-            <br /><br />
-
-            <textarea placeholder="Тайлбар"
-                value={description}
-                onChange={(e) =>
-                    setDescription(e.target.value)
-                }
-            />
-
-            <br /><br />
-
-            <input type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={(e) => setImage(e.target.files[0] || null)}
-            />
-
-            <button onClick={handleSave}>
-                {editingId ? "Шинэчлэх" : "Хадгалах"}
-            </button>
-
-                <h2>
-                    Нэмэгдсэн сэлбэгүүд
-                </h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Нэр</th>
-                        <th>Үнэ</th>
-                        <th>Үлдэгдэл</th>
-                        <th>Ангилал</th>
-                        <th>Үйлдэл</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {parts.map((part) => (
-                        <tr key={part.id}>
-                            <td>{part.id}</td>
-                            <td>{part.name}</td>
-                            <td>{part.price}₮</td>
-                            <td>{part.stock}</td>
-                            <td>{part.category}</td>
-                            <td><button onClick={() => handleEdit(part)}>Засах</button>
-                            <button onClick={() => handleDelete(part.id)}>Устгах</button>
-                            <button onClick={() => handleSale(part)}>Борлуулах</button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+                <button className="part-dashboard-btn" onClick={() => navigate("/admin")}
+                >
+                    Dashboard
+                </button>
+                
+            </div>
         </div>
 
-        
+        {activeView === "form" && (
+            <div className="part-form">
+                <div className="part-form-grid">
 
-    );
+                    <div className="part-field">
+                        <label>Сэлбэгийн нэр</label>
+                        <input
+                            type="text"
+                            placeholder="Нэр"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="part-field">
+                        <label>Үнэ (₮)</label>
+                        <input
+                            type="number"
+                            placeholder="Үнэ"
+                            min="0.01"
+                            step="0.01"
+                            value={price}
+                            onChange={(e) => setPrice(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="part-field">
+                        <label>Үлдэгдэл</label>
+                        <input
+                            type="number"
+                            placeholder="Үлдэгдэл"
+                            min="0"
+                            step="1"
+                            value={stock}
+                            onChange={(e) => setStock(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="part-field">
+                        <label>Ангилал</label>
+                        <select
+                            value={category}
+                            onChange={(e) => setCategory(e.target.value)}
+                        >
+                            <option value="">Ангилал сонгох</option>
+                            <option value="Engine">Engine</option>
+                            <option value="Oil">Oil</option>
+                            <option value="Brake">Brake</option>
+                            <option value="Electrical">Electrical</option>
+                        </select>
+                    </div>
+
+                    <div className="part-field full-width">
+                        <label>Тайлбар</label>
+                        <textarea
+                            placeholder="Сэлбэгийн тайлбар"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="part-field full-width">
+                        <label>Сэлбэгийн зураг</label>
+                        <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            onChange={(e) =>
+                                setImage(e.target.files[0] || null)}
+                        />
+
+                        {(previewUrl || existingImage) && (
+                            <div className="part-image-preview">
+                                <img
+                                    src={
+                                        previewUrl ||
+                                        (existingImage.startsWith("http")
+                                            ? existingImage
+                                            : `http://localhost:8080${existingImage.startsWith("/") ? "" : "/"}${existingImage}`)
+                                    }
+                                    alt="Сэлбэгийн зураг"
+                                />
+                                <span>
+                                    {image
+                                        ? "Шинээр сонгосон зураг"
+                                        : "Одоогийн зураг"}
+                                </span>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                <div className="part-form-actions">
+                    <button
+                        className="part-save-btn"
+                        onClick={handleSave}
+                    >
+                        {editingId ? "Шинэчлэх" : "Хадгалах"}
+                    </button>
+                </div>
+            </div>
+        )}
+
+        {activeView === "list" && (
+            <div className="part-list">
+                <div className="part-list-header">
+                    <div>
+                        <h2>Сэлбэгийн жагсаалт</h2>
+                        <p>Нийт {parts.length} сэлбэг бүртгэлтэй</p>
+                    </div>
+
+                    <div className="part-search">
+                        <input
+                            type="search"
+                            placeholder="Сэлбэгийн нэр, ангилал, ID хайх..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
+                </div>
+
+                <div className="part-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Зураг</th>
+                                <th>Нэр</th>
+                                <th>Үнэ</th>
+                                <th>Үлдэгдэл</th>
+                                <th>Ангилал</th>
+                                <th>Үйлдэл</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {filteredParts.length === 0 ? (
+                                <tr>
+                                    <td colSpan={7} className="part-empty">
+                                        Сэлбэг олдсонгүй.
+                                    </td>
+                                </tr>
+                            ) : (
+                                filteredParts.map((part) => (
+                                    <tr key={part.id}>
+                                        <td>{part.id}</td>
+
+                                        <td>
+                                            {part.image ? (
+                                                <img
+                                                    className="part-table-image"
+                                                    src={
+                                                        part.image.startsWith("http")
+                                                            ? part.image
+                                                            : `http://localhost:8080${part.image.startsWith("/") ? "" : "/"}${part.image}`
+                                                    }
+                                                    alt={part.name}
+                                                />
+                                            ) : (
+                                                <span className="part-no-image">
+                                                    Зураггүй
+                                                </span>
+                                            )}
+                                        </td>
+
+                                        <td className="part-name-cell">
+                                            {part.name}
+                                        </td>
+
+                                        <td>
+                                            {Number(part.price).toLocaleString()}₮
+                                        </td>
+
+                                        <td>
+                                            <span
+                                                className={`part-stock ${
+                                                    part.stock === 0
+                                                        ? "out"
+                                                        : part.stock <= 5
+                                                            ? "low"
+                                                            : ""
+                                                }`}
+                                            >
+                                                {part.stock === 0
+                                                    ? "Дууссан"
+                                                    : `${part.stock} ширхэг`}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span className="part-category">
+                                                {part.category || "—"}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div className="part-action-buttons">
+                                                <button
+                                                    className="part-edit-btn"
+                                                    onClick={() => handleEdit(part)}
+                                                >
+                                                    Засах
+                                                </button>
+
+                                                <button
+                                                    className="part-delete-btn"
+                                                    onClick={() => handleDelete(part.id)}
+                                                >
+                                                    Устгах
+                                                </button>
+
+                                                <button
+                                                    className="part-sale-btn"
+                                                    onClick={() => handleSale(part)}
+                                                    disabled={part.stock === 0}
+                                                >
+                                                    Борлуулах
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        )}
+    </div>
+);
 }
 
 export default AdminParts;

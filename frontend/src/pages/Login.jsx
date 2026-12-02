@@ -15,41 +15,45 @@ function Login() {
     phone.trim() !== "" &&
     password.trim() != "" ;
 
+    
     const handleLogin = async () => {
-
-        if(!isFormValid) {
-
-            alert("Бүх талбарыг зөв бөглөнө үү")
-
+        if (!isFormValid) {
+            alert("Бүх талбарыг зөв бөглөнө үү");
             return;
         }
 
-        const response = await fetch(
-            "http://localhost:8080/api/customers/login",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    phone: phone,
-                    password: password
-                })
-            }
-        );
+        try {
+            const response = await fetch(
+                "http://localhost:8080/api/customers/login",
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        phone,
+                        password
+                    })
+                }
+            );
 
-
-        const text = await response.text();
-
-            console.log("Response:", text);
-
-            if (!text) {
-
+            if (response.status === 401) {
                 alert("Утасны дугаар эсвэл нууц үг буруу байна");
                 return;
             }
 
-            const data = JSON.parse(text);
+            if (response.status === 403) {
+                alert("Имэйл хаягаа баталгаажуулна уу");
+                return;
+            }
+
+            if (!response.ok) {
+                alert("Нэвтрэхэд алдаа гарлаа");
+                return;
+            }
+
+            const data = await response.json();
 
             localStorage.setItem(
                 "customer",
@@ -57,13 +61,14 @@ function Login() {
             );
 
             navigate("/");
-
             console.log("Login success");
-        
+
+        } catch (error) {
+            console.error("Login error:", error);
+            alert("Сервертэй холбогдоход алдаа гарлаа");
+        }
     };
-
-
-
+    
     return (
 
         <div className="auth-container">
