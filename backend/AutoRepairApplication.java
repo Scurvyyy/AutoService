@@ -8,12 +8,4 @@ public class AutoRepairApplication {
     public static void main(String[] args) {
         SpringApplication.run(AutoRepairApplication.class, args);
     }
-
-    @Bean
-    CommandLineRunner runner(BCryptPasswordEncoder encoder) {
-        return args -> {
-            System.out.println("Admin password hash:");
-            System.out.println(encoder.encode("admin123"));
-        };
-    }
 }

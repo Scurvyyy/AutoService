@@ -3,6 +3,7 @@ package com.example.auto_service.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "bookings")
@@ -20,6 +21,10 @@ public class Booking {
     private String mechanic;
     private LocalDateTime startedAt;
     private LocalDateTime completedAt;
+    private LocalTime bookingTime;
+
+    public LocalTime getBookingTime() { return bookingTime; }
+    public void setBookingTime(LocalTime bookingTime) { this.bookingTime = bookingTime; }
 
     public Booking() {
     }

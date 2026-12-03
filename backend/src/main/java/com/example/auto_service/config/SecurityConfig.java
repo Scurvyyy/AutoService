@@ -6,7 +6,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
@@ -15,6 +17,8 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import java.util.List;
 
 @Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
@@ -50,11 +54,26 @@ public class SecurityConfig {
             )
             
             .authorizeHttpRequests(auth -> auth
-                // Public admin login
+
+                /// Public endpoints first
+                .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/admin/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/customers/login").permitAll()
 
                 // Admin endpoints
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                // Everyone can view services
+                .requestMatchers(HttpMethod.GET, "/api/services", "/api/services/**").permitAll()
+
+                // Only Admin can add services
+                .requestMatchers(HttpMethod.POST, "/api/services", "/api/services/**").hasRole("ADMIN")
+
+                // Only Admin can edit services
+                .requestMatchers(HttpMethod.PUT, "/api/services/**").hasRole("ADMIN")
+
+                // Only Admin can delete services
+                .requestMatchers(HttpMethod.DELETE, "/api/services/**").hasRole("ADMIN")
 
                 // Only admins can view all customers
                 .requestMatchers(HttpMethod.GET, "/api/customers").hasRole("ADMIN")
@@ -81,15 +100,17 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/customers/login").permitAll()
 
                 .requestMatchers(HttpMethod.GET, "/api/bookings/my").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.POST, "/api/bookings").hasRole("CUSTOMER")
 
                 .requestMatchers(HttpMethod.GET, "/api/bookings").hasRole("ADMIN")
-
                 .requestMatchers(HttpMethod.GET, "/api/bookings/{id}").hasRole("ADMIN")
 
                 .requestMatchers(HttpMethod.POST,"/api/bookings/*/cancel").authenticated()
-                
-                // CUSTOMER can cancel their own bookings, but not others
-                .requestMatchers(HttpMethod.POST, "/api/bookings").hasRole("CUSTOMER")
+
+                .requestMatchers(HttpMethod.POST, "/api/reviews").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/api/reviews/my").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/api/reviews/admin").hasRole("ADMIN") 
+                                
 
                 // Temporary until customer authentication is secured
                 .anyRequest().permitAll()
@@ -105,6 +126,8 @@ public class SecurityConfig {
                     response.setStatus(200)
                 )
             );
+
+            System.out.println(">>> CUSTOM SECURITY CONFIG LOADED <<<");
 
         return http.build();
     }

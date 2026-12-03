@@ -29,9 +29,7 @@ public class AdminController {
     private final BCryptPasswordEncoder passwordEncoder;
     private final SecurityContextRepository contextRepository;
 
-    public AdminController(
-            AdminRepository repository,
-            BCryptPasswordEncoder passwordEncoder,
+    public AdminController(AdminRepository repository, BCryptPasswordEncoder passwordEncoder,
             SecurityContextRepository contextRepository
     ) {
         this.repository = repository;
@@ -44,7 +42,7 @@ public class AdminController {
             @RequestBody AdminLoginRequest request,
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse
-    ) {
+    ) {System.out.println(">>> ADMIN LOGIN CONTROLLER REACHED <<<");
         if (request.getUsername() == null ||
             request.getPassword() == null) {
             return ResponseEntity.badRequest()
@@ -55,14 +53,10 @@ public class AdminController {
                 .findByUserName(request.getUsername())
                 .orElse(null);
 
-        if (admin == null ||
-            admin.getPassword() == null ||
-            !passwordEncoder.matches(
-                request.getPassword(),
-                admin.getPassword()
+        if (admin == null || admin.getPassword() == null || !passwordEncoder.matches(
+                request.getPassword(),admin.getPassword()
             )) {
-            return ResponseEntity.status(401)
-                    .body("Invalid username or password");
+            return ResponseEntity.status(401).body("Invalid username or password");
         }
 
         Authentication authentication =

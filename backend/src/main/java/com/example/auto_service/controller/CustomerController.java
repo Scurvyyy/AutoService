@@ -194,12 +194,8 @@ public class CustomerController {
                     .body("Please verify your email");
         }
 
-        Authentication authentication =
-                new UsernamePasswordAuthenticationToken(
-                        customer.getPhone(),
-                        null,
-                        List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER"))
-                );
+        Authentication authentication = new UsernamePasswordAuthenticationToken(customer.getPhone(),null,
+        List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER")));
 
         SecurityContext context =
                 SecurityContextHolder.createEmptyContext();
