@@ -1,0 +1,154 @@
+
+.mrs-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+}
+
+.mrs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.mrs-heading h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #1F2937;
+}
+
+.mrs-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.mrs-refresh,
+.mrs-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mrs-refresh:hover,
+.mrs-view:hover:not(:disabled) {
+    color: #DC2626;
+    border-color: #DC2626;
+}
+
+.mrs-view:disabled,
+.mrs-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mrs-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mrs-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.mrs-table th,
+.mrs-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #E5E7EB;
+    vertical-align: top;
+}
+
+.mrs-table th {
+    color: #6B7280;
+    background: #F9FAFB;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mrs-table td {
+    color: #374151;
+}
+
+.mrs-name {
+    font-weight: 700;
+}
+
+.mrs-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #B45309;
+    font-weight: 700;
+}
+
+.mrs-comments {
+    min-width: 230px;
+    max-width: 360px;
+    margin-top: 12px;
+    padding: 15px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+}
+
+.mrs-comments h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.mrs-comment {
+    padding: 10px 0;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.mrs-comment:last-child {
+    border-bottom: none;
+}
+
+.mrs-comment-stars {
+    color: #D97706;
+    font-size: 17px;
+}
+
+.mrs-comment p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mrs-error {
+    color: #DC2626;
+    font-size: 14px;
+}
+
+.mrs-empty {
+    padding: 25px;
+    text-align: center;
+    color: #6B7280;
+}
+
+@media (max-width: 650px) {
+    .mrs-section {
+        padding: 16px;
+    }
+
+    .mrs-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

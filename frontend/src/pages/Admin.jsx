@@ -14,6 +14,7 @@ function Admin() {
     const [assignedCount, setAssignedCount] = useState(0);
     const [completedCount, setCompletedCount] = useState(0);
     const [customerCount, setCustomerCount] = useState(0);
+    const [serviceCount, setServiceCount] = useState(0);
 
     
 
@@ -75,6 +76,23 @@ function Admin() {
                     console.error("Failed to load customers:", error);
                 });
 
+
+        fetch("http://localhost:8080/api/services", {
+                credentials: "include"
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Services HTTP ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    setServiceCount(Array.isArray(data) ? data.length : 0);
+                })
+                .catch(error => {
+                    console.error("Failed to load services:", error);
+                });
+
     }, []);
         
         const handleLogout = async () => {
@@ -110,7 +128,7 @@ function Admin() {
                 </h1>
                 <div className="admin-grid">
                     <div className="admin-card" onClick={() => navigate("/admin/adminBookings")}>
-                        <h2> Bookings</h2>
+                        <h2> Захиалга</h2>
                         <h1>{bookingCount}</h1>
                         <p>
                             Захиалгууд удирдах
@@ -118,7 +136,7 @@ function Admin() {
                     </div>
 
                     <div className="admin-card" onClick={() => navigate("/admin/parts")}>
-                        <h2>Parts</h2>
+                        <h2>Сэлбэг</h2>
                         <h1>{partCount}</h1>
                         <p>
                             Сэлбэг удирдах
@@ -126,7 +144,7 @@ function Admin() {
                     </div>
 
                     <div className="admin-card" onClick={() => navigate("/admin/customers")}>
-                        <h2>Customers</h2>
+                        <h2>Харилцагчид</h2>
                         <h1>{customerCount}</h1>
                         <p>Харилцагчид удирдах</p>
                     </div>
@@ -137,10 +155,18 @@ function Admin() {
                         
                     </div>
 
+                     <div className="admin-card" onClick={() => navigate("/admin/services")}>
+                        <h2>Үйлчилгээ</h2>
+                        <h1>{serviceCount}</h1>
+                        <p>Үйлчилгээ нэмэх, засах, устгах</p>
+                    </div>
+
                     <div className="admin-card" onClick={() => navigate("/admin/reports")}>
-                        <h2>Reports & Analytics</h2>
+                        <h2>Тайлан</h2>
                         <p>Тайлан, статистик харах</p>
                     </div>
+
+
                    
                 </div>
                  <button className="logout-btn" onClick={handleLogout}>

@@ -19,6 +19,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminRoute from "./components/AdminRoute";
 import AdminReports from "./pages/AdminReports";
 import AdminCustomers from "./pages/AdminCustomers";
+import AdminServices from "./pages/AdminServices";
 
 function App() {
   return (
@@ -54,6 +55,8 @@ function App() {
         <Route path="/admin/reports" element={<AdminRoute><AdminReports/></AdminRoute>} />
         
         <Route path="/admin/customers" element={<AdminRoute><AdminCustomers/></AdminRoute>}/>
+
+        <Route path="/admin/services" element={<AdminServices />}/>
 
         <Route path="/verify" element={<ProtectedRoute><Verify/></ProtectedRoute>} /> 
 

@@ -148,6 +148,23 @@
     margin-left: 8px;
 }
 
+.booking-datetime {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.booking-datetime span {
+    color: #374151;
+    font-size: 14px;
+}
+
+.booking-datetime strong {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 700;
+}
+
 
 @media (max-width: 900px) {
     .admin-bookings {

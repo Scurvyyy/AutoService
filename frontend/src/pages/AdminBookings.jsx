@@ -151,7 +151,7 @@ function AdminBookings() {
                         <th>Утас</th>
                         <th>Үйлчилгээ</th>
                         <th>Засварчин</th>
-                        <th>Огноо</th>
+                        <th>Захиалгын өдөр, цаг</th>
                         <th>Төлөв</th>
                         <th>Үйлдэл</th>
                     </tr>
@@ -193,14 +193,9 @@ function AdminBookings() {
 
                            
                             <td>
-                                <select
-                                    value={booking.mechanic || ""}
-                                    disabled={
-                                        booking.status === "Дууссан" ||
-                                        booking.status === "Цуцлагдсан"
-                                    }
-                                    onChange={(e) =>
-                                        handleAssign(booking.id, e.target.value)
+                                <select value={booking.mechanic || ""}
+                                    disabled={booking.status === "Дууссан" || booking.status === "Цуцлагдсан"}
+                                    onChange={(e) =>handleAssign(booking.id, e.target.value)
                                     }
                                 >
                                     <option value="">Засварчин сонгох</option>
@@ -215,7 +210,10 @@ function AdminBookings() {
 
                             
                             <td>
-                                {booking.bookingDate}
+                                <div className="booking-datetime">
+                                    <span>{booking.bookingDate || "—"}</span>
+                                    <strong>{booking.bookingTime ? booking.bookingTime.slice(0, 5) : "Цаг сонгоогүй"}</strong>
+                                </div>
                             </td>
                             
                             <td>

@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import MechanicReviewStats from "../components/MechanicReviewStats";
 import "../styles/AdminMechanics.css";
 
 function AdminMechanics() {
@@ -372,7 +373,7 @@ return (
                 </table>
             </div>
         </div>
-
+                    
         <div className="mechanics-ranking">
             <div className="mechanics-ranking-header">
                 <h2>Засварчдын ажлын үзүүлэлт</h2>
@@ -413,12 +414,14 @@ return (
                                     {mechanic.completedCount} дууссан
                                 </span>
                             </div>
+
+                            
                         </div>
                     );
                 })
             )}
         </div>
-
+        <MechanicReviewStats />
     </div>
 );
 }

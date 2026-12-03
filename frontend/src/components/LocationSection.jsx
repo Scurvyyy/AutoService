@@ -1,53 +1,102 @@
-﻿import "../styles/location.css";
+﻿
+import {
+  MapPin,
+  Clock3,
+  Navigation,
+  CalendarDays
+} from "lucide-react";
+
+import "../styles/location.css";
 
 function LocationSection() {
-    return (
-        <section className="location-section">
+  const mapUrl = "https://www.google.com/maps?q=44.901278,110.152842";
 
-            <h2>
-                Байршил & Цагийн хуваарь
-            </h2>
+  return (
+    <section className="location-section" id="location">
+      <div className="location-container">
 
-            <div className="location-grid">
+        <div className="location-heading">
+          <span className="location-eyebrow">
+            БИДНИЙ БАЙРШИЛ
+          </span>
 
-                <div className="location-card">
+          <h2>
+            Байршил & <span>Цагийн хуваарь</span>
+          </h2>
 
-                    <h3>Хаяг</h3>
+          <p>
+            Манай засварын газрын байршил болон
+            ажиллах цагийн мэдээлэлтэй танилцаарай.
+          </p>
+        </div>
 
-                    <p>
-                        Од Авто Засвар
-                    </p>
+        <div className="location-grid">
 
-                    <p>
-                        44.901278, 110.152842
-                    </p>
-
-                    <a
-                        href="https://www.google.com/maps?q=44.901278,110.152842"
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Google Maps нээх
-                    </a>
-
-                </div>
-
-                <div className="location-card">
-
-                    <h3>Цагийн хуваарь</h3>
-
-                    <p>Даваа - Баасан: 09:00 - 18:00</p>
-
-                    <p>Бямба: 10:00 - 16:00</p>
-
-                    <p>Ням: Амарна</p>
-
-                </div>
-
+          {/* Location card */}
+          <div className="location-card">
+            <div className="location-icon">
+              <MapPin size={27} />
             </div>
 
-        </section>
-    );
+            <h3>Манай байршил</h3>
+
+            <p className="location-business">
+              Од Авто Засвар
+            </p>
+
+            <p className="location-coordinates">
+              <Navigation size={16} />
+              44.901278, 110.152842
+            </p>
+
+            <a
+              className="location-map-btn"
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Navigation size={18} />
+              Google Maps дээр харах
+            </a>
+          </div>
+
+          {/* Working hours card */}
+          <div className="location-card">
+            <div className="location-icon">
+              <Clock3 size={27} />
+            </div>
+
+            <h3>Ажиллах цагийн хуваарь</h3>
+
+            <div className="location-hours">
+              <div className="location-hours-row">
+                <span>Даваа – Баасан</span>
+                <strong>09:00 – 18:00</strong>
+              </div>
+
+              <div className="location-hours-row">
+                <span>Бямба</span>
+                <strong>10:00 – 16:00</strong>
+              </div>
+
+              <div className="location-hours-row location-closed">
+                <span>Ням</span>
+                <strong>Амарна</strong>
+              </div>
+            </div>
+
+            <div className="location-note">
+              <CalendarDays size={18} />
+              <span>
+                Үйлчилгээний захиалгаа онлайнаар илгээгээрэй.
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default LocationSection;
